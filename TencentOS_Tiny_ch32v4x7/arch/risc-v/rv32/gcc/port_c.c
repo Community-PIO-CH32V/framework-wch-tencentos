@@ -22,18 +22,18 @@
 
 __PORT__ void port_int_disable(void)
 {
-    asm("csrw mstatus, %0" : :"r"(0x7800));
+    asm("csrw mstatus, %0" : :"r"(0x7E00));
 }
 
 __PORT__ void port_int_enable(void)
 {
-    asm("csrw mstatus, %0" : :"r"(0x7888));
+    asm("csrw mstatus, %0" : :"r"(0x7E88));
 }
 
 __PORT__ cpu_cpsr_t port_cpsr_save(void)
 {
     cpu_cpsr_t value=0;
-    asm("csrrw %0, mstatus, %1":"=r"(value):"r"(0x7800));
+    asm("csrrw %0, mstatus, %1":"=r"(value):"r"(0x7E00));
     return value;
 }
 __PORT__ void port_cpsr_restore(cpu_cpsr_t cpsr)
@@ -90,7 +90,7 @@ __PORT__ void port_cpu_init()
 void SysTick_Handler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
 void SysTick_Handler(void)
 {
-    GET_INT_SP();   /* «–ªª÷–∂œ’ª */
+    GET_INT_SP();   /* ÂàáÊç¢‰∏≠Êñ≠Ê†à */
     if (tos_knl_is_running())
     {
       tos_knl_irq_enter();
@@ -98,7 +98,7 @@ void SysTick_Handler(void)
       tos_tick_handler();
       tos_knl_irq_leave();
     }
-    FREE_INT_SP(); /*  Õ∑≈÷–∂œ’ª */
+    FREE_INT_SP(); /* ÈáäÊîæ‰∏≠Êñ≠Ê†à */
 }
 
 
@@ -108,7 +108,7 @@ __PORT__ k_time_t port_systick_max_delay_millisecond(void)
     k_time_t max_millisecond;
     uint32_t max_cycle;
 
-    max_cycle = 0xffffffff; // systick  «64Œª£¨’‚¿Ô”√µÕ32Œª
+    max_cycle = 0xffffffff; // systick ÊòØ64‰ΩçÔºåËøôÈáåÁî®‰Ωé32‰Ωç
     max_millisecond = (k_time_t)((uint64_t)max_cycle * K_TIME_MILLISEC_PER_SEC / TOS_CFG_CPU_CLOCK); // CLOCK: cycle per second
     return max_millisecond;
 }

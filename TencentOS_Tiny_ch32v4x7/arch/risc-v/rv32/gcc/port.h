@@ -32,10 +32,10 @@ __PORT__ void       port_int_disable(void);                      //at port.s
 
 __PORT__ void       port_int_enable(void);                       //at port.s
 
-/* risc-v ÎŞcpsr£¬´Ëº¯ÊıÓÃÓÚ¶ÁÈ¡mstatus,²¢Çå³ıMIE  */
+/* risc-v æ— cpsrï¼Œæ­¤å‡½æ•°ç”¨äºè¯»å–mstatus,å¹¶æ¸…é™¤MIE  */
 __PORT__ cpu_cpsr_t port_cpsr_save(void);                         //at port.s
 
-/* risc-v ÎŞcpsr,´Ëº¯Êı¸ømstatus¸³Öµ   */
+/* risc-v æ— cpsr,æ­¤å‡½æ•°ç»™mstatusèµ‹å€¼   */
 __PORT__ void       port_cpsr_restore(cpu_cpsr_t cpsr);           //at port.s
 
 
