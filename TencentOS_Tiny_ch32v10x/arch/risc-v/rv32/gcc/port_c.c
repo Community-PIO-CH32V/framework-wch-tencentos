@@ -109,7 +109,7 @@ __PORT__ void port_cpu_init()
 void SysTick_Handler(void) __attribute__((interrupt()));
 void SysTick_Handler(void)
 {
-    GET_INT_SP();   /* «–ªª÷–∂œ’ª */
+    GET_INT_SP();   /* ÂàáÊç¢‰∏≠Êñ≠Ê†à */
     SysTick->CTLR=0x0;
     SysTick->CNTL0=0;
     SysTick->CNTL1=0;
@@ -126,7 +126,7 @@ void SysTick_Handler(void)
       tos_tick_handler();
       tos_knl_irq_leave();
     }
-    FREE_INT_SP(); /*  Õ∑≈÷–∂œ’ª */
+    FREE_INT_SP(); /* ÈáäÊîæ‰∏≠Êñ≠Ê†à */
 }
 
 
@@ -136,7 +136,7 @@ __PORT__ k_time_t port_systick_max_delay_millisecond(void)
     k_time_t max_millisecond;
     uint32_t max_cycle;
 
-    max_cycle = 0xffffffff; // systick  «64Œª£¨’‚¿Ô”√µÕ32Œª
+    max_cycle = 0xffffffff; // systick ÊòØ64‰ΩçÔºåËøôÈáåÁî®‰Ωé32‰Ωç
     /* V103 Systick clock is HCLK/8 */
     max_millisecond = (k_time_t)((uint64_t)max_cycle * K_TIME_MILLISEC_PER_SEC / TOS_CFG_CPU_CLOCK * 8); // CLOCK: cycle per second
     return max_millisecond;

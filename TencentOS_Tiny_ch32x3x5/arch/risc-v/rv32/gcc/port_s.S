@@ -197,7 +197,7 @@ SW_Handler:
 
 	/* switch to irq stk */
     mv t0, sp
-    lw sp, k_irq_stk_top     	/* cpu_init中减去一个字空间 */
+    lw sp, k_irq_stk_top     	/* cpu_init涓噺鍘讳竴涓瓧绌洪棿 */
     sw t0, 0(sp)
     /* clear software interrupt */
 	call   sw_clearpend
