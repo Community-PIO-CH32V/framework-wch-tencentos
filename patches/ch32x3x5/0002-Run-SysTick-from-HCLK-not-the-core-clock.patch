@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 14:50:39 +0100
+Subject: [PATCH] Run SysTick from HCLK, not the core clock
+
+SysTick counts HCLK. At 480 MHz the core runs at twice HCLK, so ticks
+calculated from SystemCoreClock came out at half the rate. Use the SDK's
+HCLKClock.
+
+Originally contributed by Zuyi Hu (commit a8640a7).
+
+diff --git a/TencentOS_Tiny_ch32x3x5/TOS_CONFIG/tos_config.h b/TencentOS_Tiny_ch32x3x5/TOS_CONFIG/tos_config.h
+index 08937ed..ba87d38 100644
+--- a/TencentOS_Tiny_ch32x3x5/TOS_CONFIG/tos_config.h
++++ b/TencentOS_Tiny_ch32x3x5/TOS_CONFIG/tos_config.h
+@@ -54,7 +54,8 @@
+ #define TOS_CFG_CPU_TICK_PER_SECOND 1000u
+ 
+ 
+-#define TOS_CFG_CPU_CLOCK (SystemCoreClock)
++/* SysTick counts HCLK, which is half the core clock at 480 MHz */
++#define TOS_CFG_CPU_CLOCK (HCLKClock)
+ 
+ 
+ #define TOS_CFG_TIMER_AS_PROC 1u
