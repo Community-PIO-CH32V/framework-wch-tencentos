@@ -89,10 +89,8 @@ __PORT__ void port_cpu_init()
 }
 
 
-void SysTick_Handler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
-void SysTick_Handler(void)
+INT_STACK_IRQ_HANDLER(SysTick_Handler)
 {
-    GET_INT_SP();   
 
     if (tos_knl_is_running())
     {
@@ -101,7 +99,6 @@ void SysTick_Handler(void)
       tos_tick_handler();
       tos_knl_irq_leave();
     }
-    FREE_INT_SP(); 
 }
 
 

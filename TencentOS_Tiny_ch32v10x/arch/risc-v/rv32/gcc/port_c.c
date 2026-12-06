@@ -106,10 +106,8 @@ __PORT__ void port_cpu_init()
 }
 
 
-void SysTick_Handler(void) __attribute__((interrupt()));
-void SysTick_Handler(void)
+INT_STACK_IRQ_HANDLER(SysTick_Handler)
 {
-    GET_INT_SP();   /* 切换中断栈 */
     SysTick->CTLR=0x0;
     SysTick->CNTL0=0;
     SysTick->CNTL1=0;
@@ -126,7 +124,6 @@ void SysTick_Handler(void)
       tos_tick_handler();
       tos_knl_irq_leave();
     }
-    FREE_INT_SP(); /* 释放中断栈 */
 }
 
 
