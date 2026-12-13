@@ -18,8 +18,15 @@
 #ifndef _PORT_CONFIG_H_
 #define _PORT_CONFIG_H_
 
-/* FPU is used */
+/* FPU is used: save the FPU registers on a task switch whenever the compiler
+ * targets the FPU (-march with "f": __riscv_flen), unless the project sets it. */
+#ifndef ARCH_RISCV_FPU
+#if defined(__riscv_flen)
+#define ARCH_RISCV_FPU                          1u
+#else
 #define ARCH_RISCV_FPU                          0u
+#endif
+#endif
 
 #define TOS_CFG_CPU_ADDR_SIZE                   CPU_WORD_SIZE_32
 #define TOS_CFG_CPU_DATA_SIZE                   CPU_WORD_SIZE_32
