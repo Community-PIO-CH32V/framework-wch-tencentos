@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sun, 13 Dec 2026 21:07:53 +0100
+Subject: [PATCH] Save the FPU registers when the compiler targets the FPU
+
+WCH's port saves f0-f31 on a task switch only with ARCH_RISCV_FPU, which
+port_config.h hard-codes to 0. Built for the FPU (-march with "f", e.g.
+board_build.floating_point = hard), the tasks then overwrite each other's
+floating-point registers: on a CH32V307, a float task interrupted by two
+others got every result wrong. Default it from the compiler's
+__riscv_flen instead; a project can still set it.
+
+diff --git a/TencentOS_Tiny_ch32x3x5/arch/risc-v/rv32/gcc/port_config.h b/TencentOS_Tiny_ch32x3x5/arch/risc-v/rv32/gcc/port_config.h
+index 616fdf1..9d8dbd4 100644
+--- a/TencentOS_Tiny_ch32x3x5/arch/risc-v/rv32/gcc/port_config.h
++++ b/TencentOS_Tiny_ch32x3x5/arch/risc-v/rv32/gcc/port_config.h
+@@ -18,8 +18,15 @@
+ #ifndef _PORT_CONFIG_H_
+ #define _PORT_CONFIG_H_
+ 
+-/* FPU is used */
++/* FPU is used: save the FPU registers on a task switch whenever the compiler
++ * targets the FPU (-march with "f": __riscv_flen), unless the project sets it. */
++#ifndef ARCH_RISCV_FPU
++#if defined(__riscv_flen)
++#define ARCH_RISCV_FPU                          1u
++#else
+ #define ARCH_RISCV_FPU                          0u
++#endif
++#endif
+ 
+ #define TOS_CFG_CPU_ADDR_SIZE                   CPU_WORD_SIZE_32
+ #define TOS_CFG_CPU_DATA_SIZE                   CPU_WORD_SIZE_32
